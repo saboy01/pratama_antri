@@ -1,5 +1,5 @@
 <x-layout title="Live Monitor — Admin">
-    <div class="min-h-screen bg-slate-950 text-white" x-data="monitorApp()" x-init="init()">
+    <div class="min-h-screen bg-slate-950 text-white" x-data="window.monitorApp()" x-init="init()">
 
         {{-- TOP NAVIGATION BAR --}}
         <div class="bg-slate-900/80 backdrop-blur border-b border-white/10 sticky top-0 z-20">
