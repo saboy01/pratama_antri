@@ -17,3 +17,32 @@
 [x-cloak] {
     display: none !important;
 }
+
+
+/* Green healthcare brand palette. Existing blue/indigo utility classes inherit
+   the brand green so the whole application stays visually consistent. */
+@theme {
+    --color-blue-50: #ecfdf5;
+    --color-blue-100: #d1fae5;
+    --color-blue-200: #a7f3d0;
+    --color-blue-300: #6ee7b7;
+    --color-blue-400: #34d399;
+    --color-blue-500: #10b981;
+    --color-blue-600: #059669;
+    --color-blue-700: #047857;
+    --color-blue-800: #065f46;
+    --color-blue-900: #064e3b;
+    --color-blue-950: #022c22;
+
+    --color-indigo-50: #ecfdf5;
+    --color-indigo-100: #d1fae5;
+    --color-indigo-200: #a7f3d0;
+    --color-indigo-300: #6ee7b7;
+    --color-indigo-400: #34d399;
+    --color-indigo-500: #10b981;
+    --color-indigo-600: #059669;
+    --color-indigo-700: #047857;
+    --color-indigo-800: #065f46;
+    --color-indigo-900: #064e3b;
+    --color-indigo-950: #022c22;
+}
