@@ -23,7 +23,7 @@ Kontribusi sangat diterima dan dihargai. Panduan ini menjelaskan cara berkontrib
 
 ```bash
 # 1. Fork di GitHub, lalu clone
-git clone https://github.com/saboy01/pratama-antri.git
+git clone https://github.com/saboy01/pratama_antri.git
 cd pratama-antri
 
 # 2. Setup project

@@ -95,5 +95,5 @@ dan proyek ini mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 <!-- Tambahkan perubahan yang belum dirilis di sini -->
 
-[1.1.0]: https://github.com/saboy01/pratama-antri/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/saboy01/pratama-antri/releases/tag/v1.0.0
+[1.1.0]: https://github.com/saboy01/pratama_antri/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/saboy01/pratama_antri/releases/tag/v1.0.0

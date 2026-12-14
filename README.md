@@ -77,7 +77,7 @@ Menunggu → Dipanggil → Dilayani → Selesai
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/saboy01/pratama-antri.git
+git clone https://github.com/saboy01/pratama_antri.git
 cd pratama-antri
 
 # 2. Setup otomatis (install deps, .env, migrate, build assets)

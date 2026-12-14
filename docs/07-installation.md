@@ -21,7 +21,7 @@ Pastikan sistem kamu sudah memiliki:
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/saboy01/pratama-antri.git
+git clone https://github.com/saboy01/pratama_antri.git
 cd pratama-antri
 
 # 2. Setup otomatis (install PHP deps, salin .env, generate key, migrate, build assets)
@@ -46,7 +46,7 @@ Buka browser di: **http://localhost:8000**
 ### Langkah 1 — Clone & Install Dependensi PHP
 
 ```bash
-git clone https://github.com/saboy01/pratama-antri.git
+git clone https://github.com/saboy01/pratama_antri.git
 cd pratama-antri
 
 composer install
@@ -160,7 +160,7 @@ php artisan reverb:start
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/saboy01/pratama-antri.git
+git clone https://github.com/saboy01/pratama_antri.git
 cd pratama-antri
 
 # 2. Buat file .env
