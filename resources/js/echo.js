@@ -8,10 +8,12 @@ const reverbScheme = import.meta.env.VITE_REVERB_SCHEME || pageScheme;
 const reverbHost = import.meta.env.VITE_REVERB_HOST || window.location.hostname;
 const pagePort = window.location.port || (pageScheme === 'https' ? '443' : '80');
 const reverbPort = Number(import.meta.env.VITE_REVERB_PORT || pagePort);
+const reverbKey = import.meta.env.VITE_REVERB_APP_KEY
+    || document.querySelector('meta[name="reverb-key"]')?.content;
 
 window.Echo = new Echo({
     broadcaster: 'reverb',
-    key: import.meta.env.VITE_REVERB_APP_KEY,
+    key: reverbKey,
     wsHost: reverbHost,
     wsPort: reverbPort,
     wssPort: reverbPort,
