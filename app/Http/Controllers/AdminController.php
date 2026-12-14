@@ -10,6 +10,7 @@ use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
 
 class AdminController extends Controller
@@ -183,16 +184,46 @@ class AdminController extends Controller
         return view('admin.users.index', compact('users', 'locations'));
     }
 
-    public function updateUser(Request $request, User $user): RedirectResponse
+    public function storeUser(Request $request): RedirectResponse
     {
         $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+            'password' => ['required', 'confirmed', Password::defaults()],
             'role' => ['required', 'in:admin,operator,viewer'],
             'location_id' => ['nullable', 'exists:locations,id'],
         ]);
 
+        if ($validated['role'] === 'operator' && empty($validated['location_id'])) {
+            return back()->withErrors(['location_id' => 'Operator harus ditugaskan ke lokasi.'])->withInput();
+        }
+
+        User::create($validated);
+
+        return redirect()->route('admin.users')->with('success', 'Akun berhasil dibuat.');
+    }
+
+    public function updateUser(Request $request, User $user): RedirectResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', 'unique:users,email,' . $user->id],
+            'role' => ['required', 'in:admin,operator,viewer'],
+            'location_id' => ['nullable', 'exists:locations,id'],
+            'password' => ['nullable', 'confirmed', Password::defaults()],
+        ]);
+
+        if ($validated['role'] === 'operator' && empty($validated['location_id'])) {
+            return back()->withErrors(['location_id' => 'Operator harus ditugaskan ke lokasi.'])->withInput();
+        }
+
+        if (empty($validated['password'])) {
+            unset($validated['password']);
+        }
+
         $user->update($validated);
 
-        return back()->with('success', 'User berhasil diperbarui.');
+        return back()->with('success', 'Data akun berhasil diperbarui.');
     }
 
     // Service Category Management
