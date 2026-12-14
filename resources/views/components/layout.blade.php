@@ -18,7 +18,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 <link rel="manifest" href="{{ asset('manifest.json') }}">
-<meta name="theme-color" content="#0d6efd">
+<meta name="theme-color" content="#059669">
 <meta name="apple-mobile-web-app-capable" content="yes">
 </head>
 <body class="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-300">
@@ -28,8 +28,9 @@
             <div class="flex justify-between h-16">
                 <div class="flex items-center">
                     <a href="{{ url('/') }}" class="flex items-center space-x-2">
-                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                        <svg class="w-8 h-8 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3 20 6v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-3Z" />
+                            <path fill="currentColor" stroke="none" d="M10 7h4v3h3v4h-3v3h-4v-3H7v-4h3V7Z" />
                         </svg>
                         <span class="text-xl font-semibold text-slate-900 dark:text-white">Pratama Antri</span>
                     </a>
