@@ -27,6 +27,15 @@ import java.util.UUID
 import java.util.concurrent.Executors
 
 class MainActivity : Activity() {
+    private val forest = Color.rgb(16, 63, 49)
+    private val forestLight = Color.rgb(29, 91, 67)
+    private val leaf = Color.rgb(35, 111, 76)
+    private val lime = Color.rgb(201, 229, 133)
+    private val mint = Color.rgb(232, 243, 234)
+    private val canvas = Color.rgb(245, 248, 244)
+    private val ink = Color.rgb(24, 43, 34)
+    private val muted = Color.rgb(103, 120, 110)
+    private val outline = Color.rgb(222, 232, 222)
     private val prefs by lazy { getSharedPreferences("pratama_antri", MODE_PRIVATE) }
     private val io = Executors.newSingleThreadExecutor()
     private val spp = UUID.fromString("00001101-0000-1000-8000-00805F9B34FB")
@@ -54,34 +63,52 @@ class MainActivity : Activity() {
     private fun buildUi() {
         root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(Color.rgb(241, 245, 249))
+            setBackgroundColor(canvas)
         }
-        topInset = View(this).apply { setBackgroundColor(Color.rgb(29, 78, 216)) }
+        topInset = View(this).apply { setBackgroundColor(forest) }
         root.addView(topInset, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0))
 
         val header = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(18), dp(12), dp(18), dp(14))
-            setBackgroundColor(Color.rgb(29, 78, 216))
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(20), dp(16), dp(16), dp(18))
+            setBackgroundColor(forest)
         }
-        header.addView(TextView(this).apply {
+        val brandMark = TextView(this).apply {
+            text = "PA"
+            textSize = 16f
+            setTextColor(forest)
+            setTypeface(null, Typeface.BOLD)
+            gravity = Gravity.CENTER
+            background = rounded(lime, lime, dp(16).toFloat())
+        }
+        header.addView(brandMark, LinearLayout.LayoutParams(dp(48), dp(48)).apply { rightMargin = dp(12) })
+        val brandText = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        brandText.addView(TextView(this).apply {
             text = "PRATAMA ANTRI"
-            textSize = 21f
+            textSize = 18f
             setTextColor(Color.WHITE)
             setTypeface(null, Typeface.BOLD)
         })
-        header.addView(TextView(this).apply {
+        brandText.addView(TextView(this).apply {
             text = "Ambil nomor antrian"
             textSize = 13f
-            setTextColor(Color.rgb(219, 234, 254))
-            setPadding(0, dp(2), 0, dp(12))
+            setTextColor(Color.rgb(205, 226, 211))
+            setPadding(0, dp(2), 0, 0)
         })
+        header.addView(brandText, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         val settingsButton = Button(this).apply {
-            text = "PENGATURAN API"
+            text = "⚙  API"
             contentDescription = "Pengaturan URL API"
+            setTextColor(Color.WHITE)
+            textSize = 13f
+            isAllCaps = false
+            typeface = Typeface.DEFAULT_BOLD
+            background = rounded(forestLight, Color.rgb(72, 129, 95), dp(14).toFloat())
+            setPadding(dp(12), dp(4), dp(12), dp(4))
             setOnClickListener { showSettings() }
         }
-        header.addView(settingsButton, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        header.addView(settingsButton, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(46)))
         root.addView(header)
 
         val content = LinearLayout(this).apply {
@@ -90,21 +117,26 @@ class MainActivity : Activity() {
         }
         content.addView(TextView(this).apply {
             text = "Pilih Lokasi"
-            textSize = 22f
-            setTextColor(Color.rgb(15, 23, 42))
+            textSize = 25f
+            setTextColor(ink)
             setTypeface(null, Typeface.BOLD)
         })
         content.addView(TextView(this).apply {
             text = "Tekan lokasi untuk mengambil dan mencetak nomor antrian."
             textSize = 14f
-            setTextColor(Color.rgb(100, 116, 139))
-            setPadding(0, dp(4), 0, dp(12))
+            setTextColor(muted)
+            setPadding(0, dp(5), 0, dp(16))
         })
         pageMessage = TextView(this).apply {
-            text = "Masukkan alamat server untuk memuat lokasi."
+            text = "URL API belum diatur.\nAtur alamat server lewat Pengaturan API untuk memuat lokasi."
             textSize = 14f
-            setTextColor(Color.rgb(71, 85, 105))
-            setPadding(dp(12), dp(10), dp(12), dp(10))
+            setTextColor(forestLight)
+            setLineSpacing(dp(3).toFloat(), 1f)
+            setPadding(dp(16), dp(14), dp(16), dp(14))
+            background = rounded(mint, outline, dp(16).toFloat())
+            setOnClickListener {
+                if ((prefs.getString("server_url", "") ?: "").isBlank()) showSettings()
+            }
         }
         content.addView(pageMessage)
         locationList = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -115,18 +147,33 @@ class MainActivity : Activity() {
         val controls = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(8), dp(4), dp(8), dp(4))
-            setBackgroundColor(Color.WHITE)
+            setPadding(dp(12), dp(8), dp(12), dp(8))
+            setBackgroundColor(canvas)
         }
-        printerButton = Button(this).apply { text = "PILIH PRINTER"; setOnClickListener { choosePrinter() } }
-        controls.addView(printerButton, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        printerButton = Button(this).apply {
+            text = "PILIH PRINTER"
+            isAllCaps = false
+            textSize = 13f
+            typeface = Typeface.DEFAULT_BOLD
+            setTextColor(forest)
+            background = rounded(mint, outline, dp(14).toFloat())
+            setPadding(dp(8), dp(2), dp(8), dp(2))
+            setOnClickListener { choosePrinter() }
+        }
+        controls.addView(printerButton, LinearLayout.LayoutParams(0, dp(54), 1f).apply { rightMargin = dp(8) })
         controls.addView(Button(this).apply {
-            text = "MUAT ULANG"
+            text = "↻  Muat ulang"
+            isAllCaps = false
+            textSize = 13f
+            typeface = Typeface.DEFAULT_BOLD
+            setTextColor(Color.WHITE)
+            background = rounded(leaf, leaf, dp(14).toFloat())
+            setPadding(dp(8), dp(2), dp(8), dp(2))
             setOnClickListener { loadLocations() }
-        }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        }, LinearLayout.LayoutParams(0, dp(54), 1f))
         root.addView(controls)
 
-        bottomInset = View(this).apply { setBackgroundColor(Color.rgb(15, 23, 42)) }
+        bottomInset = View(this).apply { setBackgroundColor(Color.rgb(16, 45, 36)) }
         root.addView(bottomInset, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0))
         root.setOnApplyWindowInsetsListener { _, insets ->
             val top = if (Build.VERSION.SDK_INT >= 30) insets.getInsets(WindowInsets.Type.statusBars()).top else insets.systemWindowInsetTop
@@ -210,32 +257,65 @@ class MainActivity : Activity() {
             val enabled = open && !full && !isProcessing
             val card = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
-                setPadding(dp(16), dp(14), dp(16), dp(14))
-                background = rounded(if (enabled) Color.WHITE else Color.rgb(248, 250, 252), Color.rgb(226, 232, 240), dp(16).toFloat())
-                alpha = if (enabled) 1f else 0.65f
+                setPadding(dp(16), dp(15), dp(16), dp(15))
+                background = rounded(Color.WHITE, outline, dp(18).toFloat())
+                elevation = dp(2).toFloat()
+                alpha = if (enabled) 1f else 0.72f
                 isClickable = enabled
                 isFocusable = enabled
                 setOnClickListener { onLocationSelected(item) }
             }
-            card.addView(TextView(this).apply {
+            val titleRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+            titleRow.addView(TextView(this).apply {
                 text = item.optString("name", "Lokasi")
-                textSize = 18f
-                setTextColor(Color.rgb(15, 23, 42))
+                textSize = 17f
+                setTextColor(ink)
                 setTypeface(null, Typeface.BOLD)
+            }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            val badgeText = when {
+                full -> "PENUH"
+                !open -> "TUTUP"
+                else -> "BUKA"
+            }
+            val badgeColor = when {
+                full -> Color.rgb(255, 243, 218)
+                !open -> Color.rgb(238, 241, 238)
+                else -> mint
+            }
+            val badgeTextColor = when {
+                full -> Color.rgb(143, 93, 22)
+                !open -> muted
+                else -> forestLight
+            }
+            titleRow.addView(TextView(this).apply {
+                text = badgeText
+                textSize = 10f
+                setTextColor(badgeTextColor)
+                setTypeface(null, Typeface.BOLD)
+                gravity = Gravity.CENTER
+                setPadding(dp(10), dp(6), dp(10), dp(6))
+                background = rounded(badgeColor, badgeColor, dp(20).toFloat())
             })
+            card.addView(titleRow)
             val detail = item.optString("description").takeIf { it.isNotBlank() } ?: when {
                 full -> "Antrian hari ini penuh"
                 !open -> "Saat ini tutup"
-                else -> "Tekan untuk ambil nomor dan cetak tiket"
+                else -> "Lokasi layanan Pratama Antri"
             }
             card.addView(TextView(this).apply {
                 text = detail
                 textSize = 13f
-                setTextColor(Color.rgb(100, 116, 139))
-                setPadding(0, dp(4), 0, 0)
+                setTextColor(muted)
+                setPadding(0, dp(5), 0, dp(10))
+            })
+            if (enabled) card.addView(TextView(this).apply {
+                text = "Ambil nomor  →  cetak tiket"
+                textSize = 12f
+                setTextColor(leaf)
+                setTypeface(null, Typeface.BOLD)
             })
             locationList.addView(card, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
-                bottomMargin = dp(10)
+                bottomMargin = dp(12)
             })
         }
     }
@@ -364,7 +444,7 @@ class MainActivity : Activity() {
     }
 
     private fun refreshPrinterButton() {
-        printerButton.text = printer?.let { "PRINTER: ${it.name ?: it.address}" } ?: "PILIH PRINTER"
+        printerButton.text = printer?.let { "▣  ${it.name ?: "PRINTER SIAP"}" } ?: "▣  Pilih printer"
     }
 
     @SuppressLint("MissingPermission")
@@ -406,7 +486,12 @@ class MainActivity : Activity() {
     private fun showMessage(message: String, error: Boolean = false) {
         if (!::pageMessage.isInitialized) return
         pageMessage.text = message
-        pageMessage.setTextColor(if (error) Color.rgb(185, 28, 28) else Color.rgb(71, 85, 105))
+        pageMessage.setTextColor(if (error) Color.rgb(151, 65, 50) else forestLight)
+        pageMessage.background = rounded(
+            if (error) Color.rgb(253, 239, 234) else mint,
+            if (error) Color.rgb(246, 215, 203) else outline,
+            dp(16).toFloat(),
+        )
     }
 
     private fun rounded(color: Int, strokeColor: Int, radius: Float): GradientDrawable = GradientDrawable().apply {
