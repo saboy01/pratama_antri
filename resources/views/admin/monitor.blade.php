@@ -17,21 +17,6 @@
                 </div>
 
                 <div class="flex items-center gap-6">
-                    {{-- Auto-refresh toggle --}}
-                    <label class="flex items-center gap-2 cursor-pointer">
-                        <div class="relative">
-                            <input type="checkbox" class="sr-only peer" x-model="autoRefresh" @change="toggleAutoRefresh()">
-                            <div class="w-10 h-5 bg-slate-700 peer-checked:bg-emerald-500 rounded-full transition-colors"></div>
-                            <div class="absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></div>
-                        </div>
-                        <span class="text-sm text-slate-400 peer-checked:text-emerald-400">Auto-refresh</span>
-                    </label>
-
-                    {{-- Last updated --}}
-                    <div class="text-right hidden sm:block">
-                        <p class="text-xs text-slate-500">Diperbarui</p>
-                        <p class="text-sm font-mono text-slate-300" x-text="lastUpdated">—</p>
-                    </div>
 
                     {{-- Monitor voice --}}
                     <button id="monitor-voice-toggle" type="button" onclick="window.toggleMonitorVoice()" aria-pressed="false" class="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 border border-white/10 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-all active:scale-95">
@@ -252,13 +237,12 @@
 
         {{-- Last refresh timestamp footer --}}
         <div class="fixed bottom-4 right-4 text-xs text-slate-600 bg-slate-900/80 border border-white/5 backdrop-blur px-3 py-1.5 rounded-full hidden sm:block">
-            📡 Real-time via WebSocket · Pengumuman suara dari monitor · Auto-refresh 30 detik
+            📡 Real-time via WebSocket · Pengumuman suara dari monitor · Pembaruan otomatis via WebSocket
         </div>
     </div>
 
     @push('scripts')
     <script type="module">
-        let refreshInterval;
         const locationIds = @json($locations->pluck('id'));
         window.monitorVoiceEnabled = false;
 
@@ -316,9 +300,7 @@
 
         function monitorApp() {
             return {
-                autoRefresh: true,
                 loading: false,
-                lastUpdated: new Date().toLocaleTimeString('id-ID'),
 
                 init() {
                     // Subscribe to all location channels via WebSocket
@@ -333,24 +315,11 @@
                             .listen('.queue.updated',        () => this.scheduleRefresh());
                     });
 
-                    // Start auto-refresh timer
-                    this.startAutoRefresh();
                 },
 
                 scheduleRefresh() {
                     clearTimeout(this._debounce);
                     this._debounce = setTimeout(() => this.refreshAll(), 600);
-                },
-
-                startAutoRefresh() {
-                    clearInterval(refreshInterval);
-                    if (this.autoRefresh) {
-                        refreshInterval = setInterval(() => this.refreshAll(), 30000);
-                    }
-                },
-
-                toggleAutoRefresh() {
-                    this.startAutoRefresh();
                 },
 
                 async refreshAll() {
@@ -382,7 +351,6 @@
                             }
                         });
 
-                        this.lastUpdated = new Date().toLocaleTimeString('id-ID');
                     } catch(e) {
                         console.warn('Monitor refresh error:', e);
                     } finally {
