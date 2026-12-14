@@ -34,8 +34,8 @@
                     </div>
 
                     {{-- Monitor voice --}}
-                    <button @click="toggleVoice()" :aria-pressed="voiceEnabled.toString()" :class="voiceEnabled ? 'bg-emerald-600 hover:bg-emerald-500 border-emerald-400/30' : 'bg-slate-800 hover:bg-slate-700 border-white/10'" class="flex items-center gap-2 border text-white text-sm font-semibold px-4 py-2 rounded-xl transition-all active:scale-95">
-                        <span x-text="voiceEnabled ? '🔊 Suara Aktif' : '🔇 Aktifkan Suara'"></span>
+                    <button id="monitor-voice-toggle" type="button" onclick="window.toggleMonitorVoice()" aria-pressed="false" class="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 border border-white/10 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-all active:scale-95">
+                        🔇 Aktifkan Suara
                     </button>
 
                     {{-- Manual refresh --}}
@@ -260,12 +260,64 @@
     <script type="module">
         let refreshInterval;
         const locationIds = @json($locations->pluck('id'));
+        window.monitorVoiceEnabled = false;
+
+        window.toggleMonitorVoice = function () {
+            const button = document.getElementById('monitor-voice-toggle');
+            window.monitorVoiceEnabled = !window.monitorVoiceEnabled;
+            button.setAttribute('aria-pressed', String(window.monitorVoiceEnabled));
+            button.textContent = window.monitorVoiceEnabled ? '🔊 Suara Aktif' : '🔇 Aktifkan Suara';
+            button.classList.toggle('bg-emerald-600', window.monitorVoiceEnabled);
+            button.classList.toggle('hover:bg-emerald-500', window.monitorVoiceEnabled);
+            button.classList.toggle('bg-slate-800', !window.monitorVoiceEnabled);
+            button.classList.toggle('hover:bg-slate-700', !window.monitorVoiceEnabled);
+
+            if (!window.monitorVoiceEnabled) {
+                window.speechSynthesis.cancel();
+                return;
+            }
+
+            const welcome = new SpeechSynthesisUtterance('Suara panggilan aktif di monitor.');
+            welcome.lang = 'id-ID';
+            welcome.rate = 0.9;
+            window.speechSynthesis.speak(welcome);
+        };
+
+        window.announceMonitorCall = function (event) {
+            if (!window.monitorVoiceEnabled || !('speechSynthesis' in window)) return;
+
+            const ticketNumber = event.ticket?.ticket_number || '';
+            const counterName = event.counter?.name || 'loket';
+            const [letters = '', numbers = ''] = ticketNumber.split('-');
+            const digitNames = ['kosong', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan'];
+            const spokenLetters = letters.split('').join(' ');
+            const spokenNumbers = numbers.split('').map(digit => digitNames[Number(digit)] ?? digit).join(' ');
+            const spokenCounter = counterName
+                .replace(/CS/gi, 'C S')
+                .replace(/PAY/gi, 'P A Y')
+                .replace(/REG/gi, 'R E G')
+                .replace(/\\b1\\b/g, 'satu')
+                .replace(/\\b2\\b/g, 'dua')
+                .replace(/\\b3\\b/g, 'tiga')
+                .replace(/\\b4\\b/g, 'empat')
+                .replace(/\\b5\\b/g, 'lima');
+
+            const bell = new Audio('/sounds/ding.mp3');
+            bell.play().catch(() => {});
+
+            window.speechSynthesis.cancel();
+            const announcement = new SpeechSynthesisUtterance(
+                `Nomor antrean, ${spokenLetters}, ${spokenNumbers}, silakan menuju, ${spokenCounter}`
+            );
+            announcement.lang = 'id-ID';
+            announcement.rate = 0.9;
+            window.speechSynthesis.speak(announcement);
+        };
 
         function monitorApp() {
             return {
                 autoRefresh: true,
                 loading: false,
-                voiceEnabled: false,
                 lastUpdated: new Date().toLocaleTimeString('id-ID'),
 
                 init() {
@@ -273,7 +325,7 @@
                     locationIds.forEach(id => {
                         window.Echo.channel(`location.${id}`)
                             .listen('.ticket.called', (event) => {
-                                this.announceCall(event);
+                                window.announceMonitorCall(event);
                                 this.scheduleRefresh();
                             })
                             .listen('.ticket.status.changed',() => this.scheduleRefresh())
@@ -299,50 +351,6 @@
 
                 toggleAutoRefresh() {
                     this.startAutoRefresh();
-                },
-
-                toggleVoice() {
-                    this.voiceEnabled = !this.voiceEnabled;
-                    if (!this.voiceEnabled) {
-                        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-                        return;
-                    }
-
-                    const welcome = new SpeechSynthesisUtterance('Suara panggilan aktif di monitor.');
-                    welcome.lang = 'id-ID';
-                    welcome.rate = 0.9;
-                    window.speechSynthesis.speak(welcome);
-                },
-
-                announceCall(event) {
-                    if (!this.voiceEnabled || !('speechSynthesis' in window)) return;
-
-                    const ticketNumber = event.ticket?.ticket_number || '';
-                    const counterName = event.counter?.name || 'loket';
-                    const [letters = '', numbers = ''] = ticketNumber.split('-');
-                    const digitNames = ['kosong', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan'];
-                    const spokenLetters = letters.split('').join(' ');
-                    const spokenNumbers = numbers.split('').map(digit => digitNames[Number(digit)] ?? digit).join(' ');
-                    const spokenCounter = counterName
-                        .replace(/CS/gi, 'C S')
-                        .replace(/PAY/gi, 'P A Y')
-                        .replace(/REG/gi, 'R E G')
-                        .replace(/\b1\b/g, 'satu')
-                        .replace(/\b2\b/g, 'dua')
-                        .replace(/\b3\b/g, 'tiga')
-                        .replace(/\b4\b/g, 'empat')
-                        .replace(/\b5\b/g, 'lima');
-
-                    const bell = new Audio('/sounds/ding.mp3');
-                    bell.play().catch(() => {});
-
-                    window.speechSynthesis.cancel();
-                    const announcement = new SpeechSynthesisUtterance(
-                        `Nomor antrean, ${spokenLetters}, ${spokenNumbers}, silakan menuju, ${spokenCounter}`
-                    );
-                    announcement.lang = 'id-ID';
-                    announcement.rate = 0.9;
-                    window.speechSynthesis.speak(announcement);
                 },
 
                 async refreshAll() {
