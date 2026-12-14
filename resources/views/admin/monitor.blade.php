@@ -322,11 +322,16 @@
             announcement.lang = 'id-ID';
             announcement.rate = 0.9;
             announcement.volume = 1;
-            const indonesianVoice = window.speechSynthesis.getVoices()
-                .find(voice => voice.lang.toLowerCase().startsWith('id'));
+            const voices = window.speechSynthesis.getVoices();
+            const indonesianVoice = voices.find(voice => voice.name.toLowerCase().includes('google bahasa indonesia'))
+                || voices.find(voice => voice.lang.toLowerCase().startsWith('id'));
             if (indonesianVoice) announcement.voice = indonesianVoice;
             announcement.onerror = error => console.error('Monitor speech error:', error.error);
-            window.speechSynthesis.speak(announcement);
+
+            // Start speech after the chime so the two sounds do not overlap.
+            setTimeout(() => {
+                if (window.monitorVoiceEnabled) window.speechSynthesis.speak(announcement);
+            }, 450);
         };
 
         function monitorApp() {
