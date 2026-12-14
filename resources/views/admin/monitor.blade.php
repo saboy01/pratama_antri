@@ -296,11 +296,11 @@
                 .replace(/CS/gi, 'C S')
                 .replace(/PAY/gi, 'P A Y')
                 .replace(/REG/gi, 'R E G')
-                .replace(/\\b1\\b/g, 'satu')
-                .replace(/\\b2\\b/g, 'dua')
-                .replace(/\\b3\\b/g, 'tiga')
-                .replace(/\\b4\\b/g, 'empat')
-                .replace(/\\b5\\b/g, 'lima');
+                .replace(/\b1\b/g, 'satu')
+                .replace(/\b2\b/g, 'dua')
+                .replace(/\b3\b/g, 'tiga')
+                .replace(/\b4\b/g, 'empat')
+                .replace(/\b5\b/g, 'lima');
 
             const bell = new Audio('/sounds/ding.mp3');
             bell.play().catch(() => {});
