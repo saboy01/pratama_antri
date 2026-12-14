@@ -28,10 +28,7 @@
             <div class="flex justify-between h-16">
                 <div class="flex items-center">
                     <a href="{{ url('/') }}" class="flex items-center space-x-2">
-                        <svg class="w-8 h-8 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3 20 6v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-3Z" />
-                            <path fill="currentColor" stroke="none" d="M10 7h4v3h3v4h-3v3h-4v-3H7v-4h3V7Z" />
-                        </svg>
+                        <img src="{{ asset('images/pratama-antri-logo.png') }}" alt="Logo kesehatan Pratama Antri" class="w-9 h-10 object-contain rounded bg-white p-0.5">
                         <span class="text-xl font-semibold text-slate-900 dark:text-white">Pratama Antri</span>
                     </a>
                 </div>
