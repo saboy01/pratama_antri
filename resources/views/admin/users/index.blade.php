@@ -78,6 +78,7 @@
                             <th class="text-left px-4 py-3 text-xs font-medium text-slate-500 uppercase">Role</th>
                             <th class="text-left px-4 py-3 text-xs font-medium text-slate-500 uppercase">Lokasi</th>
                             <th class="text-left px-4 py-3 text-xs font-medium text-slate-500 uppercase">Kata sandi baru (opsional)</th>
+                            <th class="text-left px-4 py-3 text-xs font-medium text-slate-500 uppercase">Ulangi kata sandi</th>
                             <th class="px-4 py-3"></th>
                         </tr>
                     </thead>
@@ -106,6 +107,7 @@
                                     </select>
                                 </td>
                                 <td class="px-4 py-3"><input form="edit-user-{{ $user->id }}" type="password" name="password" autocomplete="new-password" placeholder="Kosongkan bila tetap" class="w-full min-w-48 border border-slate-300 rounded px-2 py-2"></td>
+                                <td class="px-4 py-3"><input form="edit-user-{{ $user->id }}" type="password" name="password_confirmation" autocomplete="new-password" class="w-full min-w-48 border border-slate-300 rounded px-2 py-2"></td>
                                 <td class="px-4 py-3"><button form="edit-user-{{ $user->id }}" type="submit" class="text-blue-600 hover:text-blue-700 font-medium">Simpan</button></td>
                             </tr>
                         @endforeach
