@@ -18,9 +18,10 @@
 
                 <div class="flex items-center gap-6">
 
-                    {{-- Monitor voice --}}
-                    <button id="monitor-voice-toggle" type="button" onclick="window.toggleMonitorVoice()" aria-pressed="false" class="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 border border-white/10 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-all active:scale-95">
-                        🔇 Aktifkan Suara
+                    {{-- Fullscreen also unlocks browser audio after the required user gesture --}}
+                    <button id="monitor-fullscreen-toggle" type="button" onclick="window.toggleMonitorFullscreen()" aria-label="Masuk layar penuh" class="flex items-center gap-2 bg-emerald-700 hover:bg-emerald-600 border border-emerald-500/30 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-all active:scale-95">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 3H5a2 2 0 00-2 2v3m13-5h3a2 2 0 012 2v3M3 16v3a2 2 0 002 2h3m13-5v3a2 2 0 01-2 2h-3"/></svg>
+                        <span id="monitor-fullscreen-label">Layar Penuh</span>
                     </button>
 
                     {{-- Manual refresh --}}
@@ -244,28 +245,52 @@
     @push('scripts')
     <script type="module">
         const locationIds = @json($locations->pluck('id'));
-        window.monitorVoiceEnabled = false;
+        // Monitor announcements are enabled automatically on page load.
+        window.monitorVoiceEnabled = true;
+        window.monitorAudioContext = null;
 
-        window.toggleMonitorVoice = function () {
-            const button = document.getElementById('monitor-voice-toggle');
-            window.monitorVoiceEnabled = !window.monitorVoiceEnabled;
-            button.setAttribute('aria-pressed', String(window.monitorVoiceEnabled));
-            button.textContent = window.monitorVoiceEnabled ? '🔊 Suara Aktif' : '🔇 Aktifkan Suara';
-            button.classList.toggle('bg-emerald-600', window.monitorVoiceEnabled);
-            button.classList.toggle('hover:bg-emerald-500', window.monitorVoiceEnabled);
-            button.classList.toggle('bg-slate-800', !window.monitorVoiceEnabled);
-            button.classList.toggle('hover:bg-slate-700', !window.monitorVoiceEnabled);
+        window.unlockMonitorAudio = function () {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return Promise.resolve(false);
 
-            if (!window.monitorVoiceEnabled) {
-                window.speechSynthesis.cancel();
-                return;
+            try {
+                window.monitorAudioContext ??= new AudioContextClass();
+                if (window.monitorAudioContext.state === 'suspended') {
+                    return window.monitorAudioContext.resume()
+                        .then(() => window.monitorAudioContext.state === 'running')
+                        .catch(() => false);
+                }
+                return Promise.resolve(window.monitorAudioContext.state === 'running');
+            } catch (_) {
+                return Promise.resolve(false);
             }
-
-            const welcome = new SpeechSynthesisUtterance('Suara panggilan aktif di monitor.');
-            welcome.lang = 'id-ID';
-            welcome.rate = 0.9;
-            window.speechSynthesis.speak(welcome);
         };
+
+        // Browsers may block sound until the first user gesture. Any click/key unlocks
+        // audio; the fullscreen control also calls this directly from its click handler.
+        document.addEventListener('pointerdown', () => window.unlockMonitorAudio(), { passive: true });
+        document.addEventListener('keydown', () => window.unlockMonitorAudio());
+
+        window.toggleMonitorFullscreen = async function () {
+            window.unlockMonitorAudio();
+            try {
+                if (!document.fullscreenElement) {
+                    await document.documentElement.requestFullscreen();
+                } else {
+                    await document.exitFullscreen();
+                }
+            } catch (error) {
+                console.warn('Fullscreen unavailable:', error);
+            }
+        };
+
+        document.addEventListener('fullscreenchange', () => {
+            const label = document.getElementById('monitor-fullscreen-label');
+            const button = document.getElementById('monitor-fullscreen-toggle');
+            const isFullscreen = Boolean(document.fullscreenElement);
+            if (label) label.textContent = isFullscreen ? 'Keluar Layar Penuh' : 'Layar Penuh';
+            if (button) button.setAttribute('aria-label', isFullscreen ? 'Keluar layar penuh' : 'Masuk layar penuh');
+        });
 
         window.announceMonitorCall = function (event) {
             if (!window.monitorVoiceEnabled || !('speechSynthesis' in window)) return;
@@ -298,7 +323,9 @@
             try {
                 const AudioContextClass = window.AudioContext || window.webkitAudioContext;
                 if (AudioContextClass) {
-                    const context = new AudioContextClass();
+                    window.monitorAudioContext ??= new AudioContextClass();
+                    const context = window.monitorAudioContext;
+                    if (context.state === 'suspended') context.resume().catch(() => {});
                     const notes = [
                         { frequency: 784, start: 0.00, duration: 0.62 },
                         { frequency: 988, start: 0.48, duration: 0.88 },
@@ -352,6 +379,9 @@
                 loading: false,
 
                 init() {
+                    // Attempt autoplay; browsers that require a gesture are unlocked
+                    // on the user's first click/key without a separate sound toggle.
+                    window.unlockMonitorAudio();
                     // Subscribe to all location channels via WebSocket
                     locationIds.forEach(id => {
                         window.Echo.channel(`location.${id}`)
