@@ -270,8 +270,16 @@
         window.announceMonitorCall = function (event) {
             if (!window.monitorVoiceEnabled || !('speechSynthesis' in window)) return;
 
-            const ticketNumber = event.ticket?.ticket_number || '';
-            const counterName = event.counter?.name || 'loket';
+            let payload = event;
+            if (typeof payload === 'string') {
+                try { payload = JSON.parse(payload); } catch (_) {}
+            }
+            if (typeof payload?.data === 'string') {
+                try { payload = JSON.parse(payload.data); } catch (_) {}
+            }
+
+            const ticketNumber = payload?.ticket?.ticket_number || '';
+            const counterName = payload?.counter?.name || 'loket';
             const [letters = '', numbers = ''] = ticketNumber.split('-');
             const digitNames = ['kosong', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan'];
             const spokenLetters = letters.split('').join(' ');
@@ -280,21 +288,44 @@
                 .replace(/CS/gi, 'C S')
                 .replace(/PAY/gi, 'P A Y')
                 .replace(/REG/gi, 'R E G')
-                .replace(/\b1\b/g, 'satu')
-                .replace(/\b2\b/g, 'dua')
-                .replace(/\b3\b/g, 'tiga')
-                .replace(/\b4\b/g, 'empat')
-                .replace(/\b5\b/g, 'lima');
+                .replace(/\\b1\\b/g, 'satu')
+                .replace(/\\b2\\b/g, 'dua')
+                .replace(/\\b3\\b/g, 'tiga')
+                .replace(/\\b4\\b/g, 'empat')
+                .replace(/\\b5\\b/g, 'lima');
 
-            const bell = new Audio('/sounds/ding.mp3');
-            bell.play().catch(() => {});
+            // Create the chime in the browser; no external audio file is required.
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    const context = new AudioContextClass();
+                    const oscillator = context.createOscillator();
+                    const gain = context.createGain();
+                    oscillator.type = 'sine';
+                    oscillator.frequency.setValueAtTime(880, context.currentTime);
+                    oscillator.frequency.setValueAtTime(1175, context.currentTime + 0.12);
+                    gain.gain.setValueAtTime(0.18, context.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.35);
+                    oscillator.connect(gain);
+                    gain.connect(context.destination);
+                    oscillator.start();
+                    oscillator.stop(context.currentTime + 0.35);
+                    oscillator.onended = () => context.close();
+                }
+            } catch (error) {
+                console.warn('Monitor chime unavailable:', error);
+            }
 
-            window.speechSynthesis.cancel();
             const announcement = new SpeechSynthesisUtterance(
                 `Nomor antrean, ${spokenLetters}, ${spokenNumbers}, silakan menuju, ${spokenCounter}`
             );
             announcement.lang = 'id-ID';
             announcement.rate = 0.9;
+            announcement.volume = 1;
+            const indonesianVoice = window.speechSynthesis.getVoices()
+                .find(voice => voice.lang.toLowerCase().startsWith('id'));
+            if (indonesianVoice) announcement.voice = indonesianVoice;
+            announcement.onerror = error => console.error('Monitor speech error:', error.error);
             window.speechSynthesis.speak(announcement);
         };
 
