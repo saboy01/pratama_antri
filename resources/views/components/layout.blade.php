@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ $title ?? 'AntriYuk' }} - Sistem Manajemen Antrian</title>
+    <title>{{ $title ?? 'Pratama Antri' }} - Sistem Manajemen Antrian</title>
 
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet" />
@@ -31,7 +31,7 @@
                         <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                         </svg>
-                        <span class="text-xl font-semibold text-slate-900 dark:text-white">AntriYuk</span>
+                        <span class="text-xl font-semibold text-slate-900 dark:text-white">Pratama Antri</span>
                     </a>
                 </div>
 
@@ -130,7 +130,7 @@
     <footer class="bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
             <p class="text-center text-slate-500 dark:text-slate-400 text-sm">
-                &copy; {{ date('Y') }} AntriYuk - Sistem Manajemen Antrian
+                &copy; {{ date('Y') }} Pratama Antri - Sistem Manajemen Antrian
             </p>
         </div>
     </footer>

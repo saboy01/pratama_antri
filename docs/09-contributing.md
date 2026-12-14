@@ -1,8 +1,8 @@
-# 🤝 Panduan Kontribusi — AntriYuk
+# 🤝 Panduan Kontribusi — Pratama Antri
 
 ## Selamat Datang, Kontributor!
 
-Kontribusi sangat diterima dan dihargai. Panduan ini menjelaskan cara berkontribusi pada proyek AntriYuk secara efektif, mengikuti pola kode yang sudah ada.
+Kontribusi sangat diterima dan dihargai. Panduan ini menjelaskan cara berkontribusi pada proyek Pratama Antri secara efektif, mengikuti pola kode yang sudah ada.
 
 ---
 
@@ -23,8 +23,8 @@ Kontribusi sangat diterima dan dihargai. Panduan ini menjelaskan cara berkontrib
 
 ```bash
 # 1. Fork di GitHub, lalu clone
-git clone https://github.com/YOUR-USERNAME/antriyuk.git
-cd antriyuk
+git clone https://github.com/saboy01/pratama-antri.git
+cd pratama-antri
 
 # 2. Setup project
 composer setup

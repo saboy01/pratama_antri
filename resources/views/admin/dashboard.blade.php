@@ -13,7 +13,7 @@
                         </div>
                         <div>
                             <h1 class="text-lg font-bold text-slate-900 dark:text-white">Dashboard Admin</h1>
-                            <p class="text-sm text-slate-500 dark:text-slate-400">Kelola sistem antrian AntriYuk</p>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Kelola sistem antrian Pratama Antri</p>
                         </div>
                     </div>
                     <div class="flex items-center space-x-3">

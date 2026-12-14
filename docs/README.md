@@ -1,6 +1,6 @@
-# 📚 Dokumentasi AntriYuk
+# 📚 Dokumentasi Pratama Antri
 
-Selamat datang di dokumentasi resmi **AntriYuk** — Sistem Manajemen Antrian berbasis web dengan real-time WebSocket.
+Selamat datang di dokumentasi resmi **Pratama Antri** — Sistem Manajemen Antrian berbasis web dengan real-time WebSocket.
 
 ## Daftar Dokumen
 
@@ -20,4 +20,4 @@ Selamat datang di dokumentasi resmi **AntriYuk** — Sistem Manajemen Antrian be
 
 ---
 
-> Dibuat dengan ❤️ untuk proyek AntriYuk — Laravel 12 Queue Management System
+> Dibuat dengan ❤️ untuk proyek Pratama Antri — Laravel 12 Queue Management System

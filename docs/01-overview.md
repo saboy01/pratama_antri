@@ -1,8 +1,8 @@
-# 🎫 Overview — AntriYuk
+# 🎫 Overview — Pratama Antri
 
-## Apa itu AntriYuk?
+## Apa itu Pratama Antri?
 
-**AntriYuk** adalah sistem manajemen antrian (_Queue Management System_) modern berbasis web yang dibangun dengan **Laravel 12** dan **Laravel Reverb** untuk memberikan update real-time melalui WebSocket. Sistem ini dirancang untuk lokasi layanan publik maupun bisnis seperti bank, rumah sakit, kantor pemerintahan, atau gerai ritel.
+**Pratama Antri** adalah sistem manajemen antrian (_Queue Management System_) modern berbasis web yang dibangun dengan **Laravel 12** dan **Laravel Reverb** untuk memberikan update real-time melalui WebSocket. Sistem ini dirancang untuk lokasi layanan publik maupun bisnis seperti bank, rumah sakit, kantor pemerintahan, atau gerai ritel.
 
 ---
 
@@ -95,7 +95,7 @@
 ## 📁 Struktur Direktori
 
 ```
-antriyuk/
+pratama-antri/
 ├── app/
 │   ├── Console/             # Artisan commands
 │   ├── Events/              # Broadcasting events (TicketCreated, QueueUpdated, dll.)
@@ -137,10 +137,10 @@ Setelah menjalankan `php artisan db:seed`:
 
 | Role | Email | Password |
 |------|-------|---------|
-| Admin | `admin@antriyuk.test` | `password` |
-| Operator CS | `operator-cs@antriyuk.test` | `password` |
-| Operator Pembayaran | `operator-pay@antriyuk.test` | `password` |
-| Operator Pendaftaran | `operator-reg@antriyuk.test` | `password` |
+| Admin | `admin@pratama.test` | `password` |
+| Operator CS | `operator-cs@pratama.test` | `password` |
+| Operator Pembayaran | `operator-pay@pratama.test` | `password` |
+| Operator Pendaftaran | `operator-reg@pratama.test` | `password` |
 
 ---
 

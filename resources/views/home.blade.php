@@ -76,7 +76,7 @@
             <div class="text-center mb-12">
                 <h2 class="text-base text-blue-600 font-semibold tracking-wide uppercase">Fitur Unggulan</h2>
                 <p class="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">
-                    Cara Kerja AntriYuk
+                    Cara Kerja Pratama Antri
                 </p>
                 <p class="mt-4 max-w-2xl text-xl text-slate-500 dark:text-slate-400 mx-auto">
                     Tiga langkah mudah untuk pengalaman antri tanpa stres
@@ -217,7 +217,7 @@
         <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:py-16 lg:px-8 lg:flex lg:items-center lg:justify-between">
             <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
                 <span class="block">Siap untuk menghemat waktu?</span>
-                <span class="block text-blue-200">Mulai gunakan AntriYuk sekarang.</span>
+                <span class="block text-blue-200">Mulai gunakan Pratama Antri sekarang.</span>
             </h2>
             <div class="mt-8 flex lg:mt-0 lg:flex-shrink-0">
                 <div class="inline-flex rounded-xl shadow">

@@ -1,4 +1,4 @@
-# 🚀 Panduan Instalasi — AntriYuk
+# 🚀 Panduan Instalasi — Pratama Antri
 
 ## Prasyarat
 
@@ -21,8 +21,8 @@ Pastikan sistem kamu sudah memiliki:
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/your-username/antriyuk.git
-cd antriyuk
+git clone https://github.com/saboy01/pratama-antri.git
+cd pratama-antri
 
 # 2. Setup otomatis (install PHP deps, salin .env, generate key, migrate, build assets)
 composer setup
@@ -46,8 +46,8 @@ Buka browser di: **http://localhost:8000**
 ### Langkah 1 — Clone & Install Dependensi PHP
 
 ```bash
-git clone https://github.com/your-username/antriyuk.git
-cd antriyuk
+git clone https://github.com/saboy01/pratama-antri.git
+cd pratama-antri
 
 composer install
 ```
@@ -75,14 +75,14 @@ Edit `.env`:
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=antriyuk
+DB_DATABASE=pratama-antri
 DB_USERNAME=root
 DB_PASSWORD=your_password
 ```
 
 Lalu buat database di MySQL:
 ```sql
-CREATE DATABASE antriyuk CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE pratama-antri CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
 ### Langkah 4 — Jalankan Migrasi & Seeder
@@ -108,9 +108,9 @@ Edit `.env` dan tambahkan/sesuaikan:
 
 ```dotenv
 BROADCAST_CONNECTION=reverb
-REVERB_APP_ID=antriyuk-app
-REVERB_APP_KEY=antriyuk-key-local
-REVERB_APP_SECRET=antriyuk-secret-local
+REVERB_APP_ID=pratama-antri-app
+REVERB_APP_KEY=pratama-antri-key-local
+REVERB_APP_SECRET=pratama-antri-secret-local
 REVERB_HOST=localhost
 REVERB_PORT=8080
 REVERB_SCHEME=http
@@ -160,8 +160,8 @@ php artisan reverb:start
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/your-username/antriyuk.git
-cd antriyuk
+git clone https://github.com/saboy01/pratama-antri.git
+cd pratama-antri
 
 # 2. Buat file .env
 cp .env.example .env
@@ -171,7 +171,7 @@ cp .env.example .env
 
 Konfigurasi `.env` minimal untuk Docker:
 ```dotenv
-APP_NAME=AntriYuk
+APP_NAME=Pratama Antri
 APP_ENV=production
 APP_KEY=base64:GENERATE_THIS_KEY
 APP_DEBUG=false
@@ -180,7 +180,7 @@ APP_URL=http://localhost:8080
 DB_CONNECTION=sqlite
 
 BROADCAST_CONNECTION=reverb
-REVERB_APP_ID=antriyuk-prod
+REVERB_APP_ID=pratama-antri-prod
 REVERB_APP_KEY=your-production-key
 REVERB_APP_SECRET=your-production-secret
 REVERB_HOST=0.0.0.0

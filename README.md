@@ -1,4 +1,4 @@
-# 🎫 AntriYuk — Sistem Manajemen Antrian
+# 🎫 Pratama Antri — Sistem Manajemen Antrian
 
 <p align="center">
   <strong>Sistem antrian real-time berbasis web dengan WebSocket untuk layanan publik dan bisnis.</strong>
@@ -17,7 +17,7 @@
 
 ## 📖 Tentang
 
-**AntriYuk** adalah sistem manajemen antrian modern yang dibangun dengan Laravel 12 dan Laravel Reverb untuk update real-time melalui WebSocket. Sistem ini memungkinkan lokasi layanan (seperti bank, rumah sakit, kantor pemerintahan) untuk mengelola antrian secara efisien dengan estimasi waktu tunggu, notifikasi langsung, dan tampilan display untuk ruang tunggu.
+**Pratama Antri** adalah sistem manajemen antrian modern yang dibangun dengan Laravel 12 dan Laravel Reverb untuk update real-time melalui WebSocket. Sistem ini memungkinkan lokasi layanan (seperti bank, rumah sakit, kantor pemerintahan) untuk mengelola antrian secara efisien dengan estimasi waktu tunggu, notifikasi langsung, dan tampilan display untuk ruang tunggu.
 
 ### ✨ Fitur Utama
 
@@ -77,8 +77,8 @@ Menunggu → Dipanggil → Dilayani → Selesai
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/your-username/antriyuk.git
-cd antriyuk
+git clone https://github.com/saboy01/pratama-antri.git
+cd pratama-antri
 
 # 2. Setup otomatis (install deps, .env, migrate, build assets)
 composer setup
@@ -134,7 +134,7 @@ php artisan reverb:start
 
 ## 🧪 Testing
 
-AntriYuk menggunakan [Pest PHP](https://pestphp.com) untuk testing dengan 30 test cases.
+Pratama Antri menggunakan [Pest PHP](https://pestphp.com) untuk testing dengan 30 test cases.
 
 ```bash
 # Jalankan semua test
@@ -164,10 +164,10 @@ Setelah menjalankan `php artisan db:seed`, tersedia akun-akun berikut:
 
 | Role                 | Email                        | Password   |
 | -------------------- | ---------------------------- | ---------- |
-| Admin                | `admin@antriyuk.test`        | `password` |
-| Operator CS          | `operator-cs@antriyuk.test`  | `password` |
-| Operator Pembayaran  | `operator-pay@antriyuk.test` | `password` |
-| Operator Pendaftaran | `operator-reg@antriyuk.test` | `password` |
+| Admin                | `admin@pratama.test`        | `password` |
+| Operator CS          | `operator-cs@pratama.test`  | `password` |
+| Operator Pembayaran  | `operator-pay@pratama.test` | `password` |
+| Operator Pendaftaran | `operator-reg@pratama.test` | `password` |
 
 ### Lokasi Contoh
 
@@ -182,7 +182,7 @@ Setelah menjalankan `php artisan db:seed`, tersedia akun-akun berikut:
 ## 📁 Struktur Proyek
 
 ```
-antriyuk/
+pratama-antri/
 ├── app/
 │   ├── Events/              # Event broadcasting (TicketCreated, QueueUpdated, dll.)
 │   ├── Http/
@@ -210,6 +210,7 @@ antriyuk/
 | Group    | Prefix                | Middleware         | Deskripsi                                 |
 | -------- | --------------------- | ------------------ | ----------------------------------------- |
 | Public   | `/`                   | —                  | Halaman utama, daftar lokasi, ambil tiket |
+| Public API | `/api/public` | throttle | Daftar lokasi dan buat tiket untuk aplikasi Android |
 | Auth     | `/login`, `/register` | `guest`            | Autentikasi pengguna                      |
 | Operator | `/operator`           | `auth`, `operator` | Dashboard dan manajemen antrian           |
 | Admin    | `/admin`              | `auth`, `admin`    | Manajemen sistem penuh                    |
@@ -235,3 +236,7 @@ Proyek ini dilisensikan di bawah [MIT License](LICENSE).
 ---
 
 <p align="center">Dibuat dengan ❤️ menggunakan Laravel 12</p>
+
+## 📱 Aplikasi Android Pratama Antri
+
+Folder [`android/`](android/) berisi aplikasi Android native untuk antrian publik. Aplikasi meminta daftar lokasi dari API Pratama Antri; saat lokasi ditekan, server membuat tiket dan aplikasi langsung mencetaknya melalui printer Bluetooth Classic (ESC/POS). Aplikasi tidak menggunakan WebView atau login operator. Lihat [petunjuk build dan konfigurasi](android/README.md).

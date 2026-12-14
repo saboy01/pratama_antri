@@ -1,6 +1,6 @@
-# ⚙️ Artisan Commands & Utilitas — AntriYuk
+# ⚙️ Artisan Commands & Utilitas — Pratama Antri
 
-Referensi semua Artisan command yang relevan untuk pengembangan, maintenance, dan operasional harian AntriYuk.
+Referensi semua Artisan command yang relevan untuk pengembangan, maintenance, dan operasional harian Pratama Antri.
 
 ---
 
@@ -288,7 +288,7 @@ Untuk production, tambahkan cron job berikut di server:
 crontab -e
 
 # Tambahkan baris ini:
-* * * * * cd /path/to/antriyuk && php artisan schedule:run >> /dev/null 2>&1
+* * * * * cd /path/to/pratama-antri && php artisan schedule:run >> /dev/null 2>&1
 ```
 
 Kemudian daftarkan schedule di `app/Console/Kernel.php` (buat jika belum ada):

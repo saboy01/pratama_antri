@@ -2,7 +2,7 @@
     <div class="max-w-md mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div class="text-center mb-8">
             <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Daftar Akun Baru</h1>
-            <p class="text-slate-600 dark:text-slate-400 mt-2">Buat akun untuk mulai menggunakan AntriYuk</p>
+            <p class="text-slate-600 dark:text-slate-400 mt-2">Buat akun untuk mulai menggunakan Pratama Antri</p>
         </div>
 
         <div class="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-8">

@@ -1,7 +1,7 @@
-# AntriYuk - AI Coding Agent Instructions
+# Pratama Antri - AI Coding Agent Instructions
 
 ## Project Overview
-**AntriYuk** is a Laravel 12 Queue Management System with real-time WebSocket integration via Laravel Reverb. The system allows locations (service points) to manage queues with ticket-based ordering, estimated wait times, and live updates for both customers and operators.
+**Pratama Antri** is a Laravel 12 queue management system with real-time WebSocket integration via Laravel Reverb. The native Android app provides a public location selector and direct Bluetooth thermal printing.
 
 ## Tech Stack
 - **Backend**: Laravel 12, PHP 8.2+
@@ -153,10 +153,10 @@ public function getEstimatedWaitTime(): int {
 ## Test Accounts (from seeder)
 | Role | Email | Password |
 |------|-------|----------|
-| Admin | admin@antriyuk.test | password |
-| Operator | operator-cs@antriyuk.test | password |
-| Operator | operator-pay@antriyuk.test | password |
-| Operator | operator-reg@antriyuk.test | password |
+| Admin | admin@pratama.test | password |
+| Operator | operator-cs@pratama.test | password |
+| Operator | operator-pay@pratama.test | password |
+| Operator | operator-reg@pratama.test | password |
 
 ## When Adding Features
 1. Create migration: `php artisan make:migration create_<table>_table`

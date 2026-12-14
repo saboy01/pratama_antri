@@ -1,6 +1,6 @@
 # Changelog
 
-Semua perubahan penting pada proyek AntriYuk akan didokumentasikan di file ini.
+Semua perubahan penting pada proyek Pratama Antri akan didokumentasikan di file ini.
 
 Format berdasarkan [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/),
 dan proyek ini mengikuti [Semantic Versioning](https://semver.org/lang/id/).
@@ -95,5 +95,5 @@ dan proyek ini mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 <!-- Tambahkan perubahan yang belum dirilis di sini -->
 
-[1.1.0]: https://github.com/your-username/antriyuk/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/your-username/antriyuk/releases/tag/v1.0.0
+[1.1.0]: https://github.com/saboy01/pratama-antri/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/saboy01/pratama-antri/releases/tag/v1.0.0

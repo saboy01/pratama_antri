@@ -1,4 +1,4 @@
-// AntriYuk Service Worker for Web Push & Queue Status Alerts
+// Pratama Antri Service Worker for Web Push & Queue Status Alerts
 self.addEventListener('install', (event) => {
     self.skipWaiting();
 });
@@ -8,7 +8,7 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('push', (event) => {
-    let data = { title: 'AntriYuk Notification', body: 'Status antrian Anda diperbarui.' };
+    let data = { title: 'Pratama Antri Notification', body: 'Status antrian Anda diperbarui.' };
     if (event.data) {
         try {
             data = event.data.json();

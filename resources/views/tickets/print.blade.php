@@ -83,7 +83,7 @@
 <body>
 
     <div class="header">
-        <div class="title">AntriYuk</div>
+        <div class="title">Pratama Antri</div>
         <div class="subtitle">{{ $ticket->location->name }}</div>
     </div>
 

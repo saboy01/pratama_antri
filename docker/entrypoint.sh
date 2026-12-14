@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 
-echo "==> Starting AntriYuk initialization..."
+echo "==> Starting Pratama Antri initialization..."
 
 # Create SQLite database if not exists
 if [ ! -f /var/www/html/database/database.sqlite ]; then

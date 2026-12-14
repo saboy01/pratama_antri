@@ -1,4 +1,4 @@
-const CACHE_NAME = 'antriyuk-static-v1';
+const CACHE_NAME = 'pratama-antri-static-v1';
 const OFFLINE_URL = '/offline.html';
 const ASSETS = [
   '/',

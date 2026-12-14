@@ -1,8 +1,8 @@
-# 🔐 Roles & Permissions — AntriYuk
+# 🔐 Roles & Permissions — Pratama Antri
 
 ## Sistem Multi-Role
 
-AntriYuk mengimplementasikan sistem **Role-Based Access Control (RBAC)** sederhana dengan tiga level peran yang tersimpan di kolom `role` pada tabel `users`.
+Pratama Antri mengimplementasikan sistem **Role-Based Access Control (RBAC)** sederhana dengan tiga level peran yang tersimpan di kolom `role` pada tabel `users`.
 
 ---
 

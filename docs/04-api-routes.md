@@ -1,6 +1,15 @@
-# 🗺️ Route & API — AntriYuk
+# 🗺️ Route & API — Pratama Antri
 
-Semua route AntriYuk terdefinisi di `routes/web.php`. Aplikasi menggunakan **web routes** (bukan API JSON), dengan respons berupa **Blade views** atau **redirect**.
+Halaman web tetap menggunakan Blade routes dari `routes/web.php`. Aplikasi Android publik memakai API JSON stateless dari `routes/api.php` untuk memuat lokasi aktif dan membuat tiket.
+
+## Public Android API
+
+| Method | URI | Keterangan |
+|--------|-----|-----------|
+| GET | `/api/public/locations` | Lokasi aktif beserta status buka dan kuota; 60 permintaan/menit |
+| POST | `/api/public/locations/{location}/tickets` | Buat tiket publik; 5 permintaan/menit |
+
+Endpoint tiket menerima JSON opsional `customer_name`, `customer_phone`, dan `service_category_id`. Respons sukses memuat nomor, lokasi, waktu, posisi, dan estimasi waktu tunggu untuk dicetak. Lokasi tutup atau kuota penuh mengembalikan pesan JSON dengan status 422.
 
 ---
 

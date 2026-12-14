@@ -1,8 +1,8 @@
-# ⚡ Events & Broadcasting — AntriYuk
+# ⚡ Events & Broadcasting — Pratama Antri
 
 ## Gambaran Umum
 
-AntriYuk menggunakan **Laravel Reverb** sebagai WebSocket server dan **Laravel Broadcasting** untuk mengirim event real-time ke frontend. Semua event mengimplementasikan interface `ShouldBroadcast` dan menggunakan **public channels** (tidak perlu autentikasi).
+Pratama Antri menggunakan **Laravel Reverb** sebagai WebSocket server dan **Laravel Broadcasting** untuk mengirim event real-time ke frontend. Semua event mengimplementasikan interface `ShouldBroadcast` dan menggunakan **public channels** (tidak perlu autentikasi).
 
 ---
 

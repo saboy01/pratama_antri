@@ -1,7 +1,7 @@
 <x-layout title="Masuk">
     <div class="max-w-md mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div class="text-center mb-8">
-            <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Masuk ke AntriYuk</h1>
+            <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Masuk ke Pratama Antri</h1>
             <p class="text-slate-600 dark:text-slate-400 mt-2">Masuk untuk mengakses dashboard operator atau admin</p>
         </div>
 

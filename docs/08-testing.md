@@ -1,8 +1,8 @@
-# 🧪 Panduan Testing — AntriYuk
+# 🧪 Panduan Testing — Pratama Antri
 
 ## Framework Testing
 
-AntriYuk menggunakan **[Pest PHP v4](https://pestphp.com)** — framework testing modern untuk PHP dengan sintaks yang ekspresif dan mudah dibaca. Pest berjalan di atas PHPUnit secara internal.
+Pratama Antri menggunakan **[Pest PHP v4](https://pestphp.com)** — framework testing modern untuk PHP dengan sintaks yang ekspresif dan mudah dibaca. Pest berjalan di atas PHPUnit secara internal.
 
 ---
 
@@ -293,7 +293,7 @@ test('operator can skip calling ticket', function () {
 
 ## Continuous Integration
 
-AntriYuk siap untuk CI/CD. Untuk integrasi dengan GitHub Actions, tambahkan `.github/workflows/ci.yml`:
+Pratama Antri siap untuk CI/CD. Untuk integrasi dengan GitHub Actions, tambahkan `.github/workflows/ci.yml`:
 
 ```yaml
 name: Tests

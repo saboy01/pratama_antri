@@ -21,7 +21,7 @@ class DatabaseSeeder extends Seeder
         // Create Admin User
         $admin = User::factory()->create([
             'name' => 'Admin',
-            'email' => 'admin@antriyuk.test',
+            'email' => 'admin@pratama.test',
             'role' => 'admin',
         ]);
 
@@ -81,21 +81,21 @@ class DatabaseSeeder extends Seeder
         // Create Operators
         User::factory()->create([
             'name' => 'Operator CS',
-            'email' => 'operator-cs@antriyuk.test',
+            'email' => 'operator-cs@pratama.test',
             'role' => 'operator',
             'location_id' => $customerService->id,
         ]);
 
         User::factory()->create([
             'name' => 'Operator Pembayaran',
-            'email' => 'operator-pay@antriyuk.test',
+            'email' => 'operator-pay@pratama.test',
             'role' => 'operator',
             'location_id' => $payment->id,
         ]);
 
         User::factory()->create([
             'name' => 'Operator Pendaftaran',
-            'email' => 'operator-reg@antriyuk.test',
+            'email' => 'operator-reg@pratama.test',
             'role' => 'operator',
             'location_id' => $registration->id,
         ]);

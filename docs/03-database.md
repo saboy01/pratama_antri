@@ -1,4 +1,4 @@
-# 🗄️ Skema Database — AntriYuk
+# 🗄️ Skema Database — Pratama Antri
 
 ## Entity Relationship Diagram (ERD)
 

@@ -1,8 +1,8 @@
-# 🏗️ Arsitektur Sistem — AntriYuk
+# 🏗️ Arsitektur Sistem — Pratama Antri
 
 ## Gambaran Arsitektur
 
-AntriYuk mengikuti arsitektur **monolitik Laravel** dengan layer real-time menggunakan **WebSocket (Laravel Reverb)**. Semua request HTTP diproses oleh Laravel di sisi server, sementara update real-time dikirim ke frontend melalui public broadcast channels.
+Pratama Antri mengikuti arsitektur **monolitik Laravel** dengan layer real-time menggunakan **WebSocket (Laravel Reverb)**. Semua request HTTP diproses oleh Laravel di sisi server, sementara update real-time dikirim ke frontend melalui public broadcast channels.
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -179,7 +179,7 @@ window.Echo.channel('location.{{ $location->id }}')
 ## Deployment Architecture (Docker)
 
 ```
-Docker Container: antriyuk-app
+Docker Container: pratama-antri-app
 ├── PHP-FPM 8.4 (PHP backend)
 ├── Nginx (web server, port 80)
 ├── Laravel Reverb (WebSocket, port 8080)

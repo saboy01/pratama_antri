@@ -1,4 +1,4 @@
-# 📦 Referensi Model — AntriYuk
+# 📦 Referensi Model — Pratama Antri
 
 Dokumentasi lengkap semua Eloquent Model, atributnya, relasi, method bisnis, dan factory states yang tersedia untuk testing.
 
