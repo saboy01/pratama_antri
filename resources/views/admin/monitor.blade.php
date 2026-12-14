@@ -33,6 +33,11 @@
                         <p class="text-sm font-mono text-slate-300" x-text="lastUpdated">—</p>
                     </div>
 
+                    {{-- Monitor voice --}}
+                    <button @click="toggleVoice()" :aria-pressed="voiceEnabled.toString()" :class="voiceEnabled ? 'bg-emerald-600 hover:bg-emerald-500 border-emerald-400/30' : 'bg-slate-800 hover:bg-slate-700 border-white/10'" class="flex items-center gap-2 border text-white text-sm font-semibold px-4 py-2 rounded-xl transition-all active:scale-95">
+                        <span x-text="voiceEnabled ? '🔊 Suara Aktif' : '🔇 Aktifkan Suara'"></span>
+                    </button>
+
                     {{-- Manual refresh --}}
                     <button @click="refreshAll()" class="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 border border-white/10 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-all active:scale-95">
                         <svg class="w-4 h-4" :class="{ 'animate-spin': loading }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -247,7 +252,7 @@
 
         {{-- Last refresh timestamp footer --}}
         <div class="fixed bottom-4 right-4 text-xs text-slate-600 bg-slate-900/80 border border-white/5 backdrop-blur px-3 py-1.5 rounded-full hidden sm:block">
-            📡 Real-time via WebSocket · Auto-refresh setiap 30 detik
+            📡 Real-time via WebSocket · Pengumuman suara dari monitor · Auto-refresh 30 detik
         </div>
     </div>
 
@@ -260,13 +265,17 @@
             return {
                 autoRefresh: true,
                 loading: false,
+                voiceEnabled: false,
                 lastUpdated: new Date().toLocaleTimeString('id-ID'),
 
                 init() {
                     // Subscribe to all location channels via WebSocket
                     locationIds.forEach(id => {
                         window.Echo.channel(`location.${id}`)
-                            .listen('.ticket.called',        () => this.scheduleRefresh())
+                            .listen('.ticket.called', (event) => {
+                                this.announceCall(event);
+                                this.scheduleRefresh();
+                            })
                             .listen('.ticket.status.changed',() => this.scheduleRefresh())
                             .listen('.ticket.created',       () => this.scheduleRefresh())
                             .listen('.queue.updated',        () => this.scheduleRefresh());
@@ -290,6 +299,50 @@
 
                 toggleAutoRefresh() {
                     this.startAutoRefresh();
+                },
+
+                toggleVoice() {
+                    this.voiceEnabled = !this.voiceEnabled;
+                    if (!this.voiceEnabled) {
+                        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+                        return;
+                    }
+
+                    const welcome = new SpeechSynthesisUtterance('Suara panggilan aktif di monitor.');
+                    welcome.lang = 'id-ID';
+                    welcome.rate = 0.9;
+                    window.speechSynthesis.speak(welcome);
+                },
+
+                announceCall(event) {
+                    if (!this.voiceEnabled || !('speechSynthesis' in window)) return;
+
+                    const ticketNumber = event.ticket?.ticket_number || '';
+                    const counterName = event.counter?.name || 'loket';
+                    const [letters = '', numbers = ''] = ticketNumber.split('-');
+                    const digitNames = ['kosong', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan'];
+                    const spokenLetters = letters.split('').join(' ');
+                    const spokenNumbers = numbers.split('').map(digit => digitNames[Number(digit)] ?? digit).join(' ');
+                    const spokenCounter = counterName
+                        .replace(/CS/gi, 'C S')
+                        .replace(/PAY/gi, 'P A Y')
+                        .replace(/REG/gi, 'R E G')
+                        .replace(/\\b1\\b/g, 'satu')
+                        .replace(/\\b2\\b/g, 'dua')
+                        .replace(/\\b3\\b/g, 'tiga')
+                        .replace(/\\b4\\b/g, 'empat')
+                        .replace(/\\b5\\b/g, 'lima');
+
+                    const bell = new Audio('/sounds/ding.mp3');
+                    bell.play().catch(() => {});
+
+                    window.speechSynthesis.cancel();
+                    const announcement = new SpeechSynthesisUtterance(
+                        `Nomor antrean, ${spokenLetters}, ${spokenNumbers}, silakan menuju, ${spokenCounter}`
+                    );
+                    announcement.lang = 'id-ID';
+                    announcement.rate = 0.9;
+                    window.speechSynthesis.speak(announcement);
                 },
 
                 async refreshAll() {
