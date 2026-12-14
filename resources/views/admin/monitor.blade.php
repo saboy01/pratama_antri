@@ -294,23 +294,36 @@
                 .replace(/\\b4\\b/g, 'empat')
                 .replace(/\\b5\\b/g, 'lima');
 
-            // Create the chime in the browser; no external audio file is required.
+            // A longer, soft two-note counter chime, generated without an audio file.
             try {
                 const AudioContextClass = window.AudioContext || window.webkitAudioContext;
                 if (AudioContextClass) {
                     const context = new AudioContextClass();
-                    const oscillator = context.createOscillator();
-                    const gain = context.createGain();
-                    oscillator.type = 'sine';
-                    oscillator.frequency.setValueAtTime(880, context.currentTime);
-                    oscillator.frequency.setValueAtTime(1175, context.currentTime + 0.12);
-                    gain.gain.setValueAtTime(0.18, context.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.35);
-                    oscillator.connect(gain);
-                    gain.connect(context.destination);
-                    oscillator.start();
-                    oscillator.stop(context.currentTime + 0.35);
-                    oscillator.onended = () => context.close();
+                    const notes = [
+                        { frequency: 784, start: 0.00, duration: 0.62 },
+                        { frequency: 988, start: 0.48, duration: 0.88 },
+                    ];
+
+                    notes.forEach(({ frequency, start, duration }) => {
+                        const oscillator = context.createOscillator();
+                        const gain = context.createGain();
+                        const noteStart = context.currentTime + start;
+                        const noteEnd = noteStart + duration;
+
+                        oscillator.type = 'sine';
+                        oscillator.frequency.setValueAtTime(frequency, noteStart);
+                        gain.gain.setValueAtTime(0.001, noteStart);
+                        gain.gain.linearRampToValueAtTime(0.16, noteStart + 0.035);
+                        gain.gain.exponentialRampToValueAtTime(0.001, noteEnd);
+
+                        oscillator.connect(gain);
+                        gain.connect(context.destination);
+                        oscillator.start(noteStart);
+                        oscillator.stop(noteEnd);
+                        oscillator.onended = () => {
+                            if (start === notes[notes.length - 1].start) context.close();
+                        };
+                    });
                 }
             } catch (error) {
                 console.warn('Monitor chime unavailable:', error);
