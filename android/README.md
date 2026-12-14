@@ -17,7 +17,7 @@ APK debug berada di `app/build/outputs/apk/debug/app-debug.apk`. APK debug untuk
 ## Penggunaan
 
 1. Pair printer thermal melalui Pengaturan Bluetooth Android. Printer harus mendukung Bluetooth Classic SPP dan ESC/POS.
-2. Masukkan URL dasar server Pratama Antri, misalnya `https://antrian.example.id`, lalu tekan **BUKA**. Untuk server di jaringan lokal, masukkan IP LAN server, bukan `localhost`.
+2. Buka **PENGATURAN API**, masukkan URL dasar server Pratama Antri (misalnya `https://antrian.example.id`), lalu tekan **SIMPAN**. URL tersimpan untuk penggunaan berikutnya. Untuk server di jaringan lokal, masukkan IP LAN server, bukan `localhost`.
 3. Pilih printer di aplikasi. Jika hanya ada satu printer yang sudah dipair, aplikasi memilihnya otomatis. Pilihan disimpan untuk penggunaan berikutnya.
 4. Tekan kartu lokasi. Aplikasi membuat tiket melalui API publik lalu mencetak struk secara langsung, tanpa WebView atau preview cetak. Kalau tiket tidak berhasil dibuat dari server, aplikasi tidak mengirim perintah cetak.
 

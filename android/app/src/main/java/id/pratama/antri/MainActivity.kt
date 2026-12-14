@@ -13,6 +13,7 @@ import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Bundle
+import android.text.InputType
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -33,7 +34,6 @@ class MainActivity : Activity() {
     private lateinit var root: LinearLayout
     private lateinit var topInset: View
     private lateinit var bottomInset: View
-    private lateinit var address: EditText
     private lateinit var locationList: LinearLayout
     private lateinit var pageMessage: TextView
     private lateinit var printerButton: Button
@@ -47,8 +47,8 @@ class MainActivity : Activity() {
         requestBluetoothPermissionIfNeeded()
         restorePrinter()
         val savedUrl = prefs.getString("server_url", "") ?: ""
-        address.setText(savedUrl)
         if (savedUrl.isNotBlank()) loadLocations(savedUrl)
+        else showMessage("Atur URL API melalui Pengaturan untuk memuat daftar lokasi.")
     }
 
     private fun buildUi() {
@@ -74,23 +74,14 @@ class MainActivity : Activity() {
             text = "Ambil nomor antrian"
             textSize = 13f
             setTextColor(Color.rgb(219, 234, 254))
-            setPadding(0, dp(2), 0, dp(8))
+            setPadding(0, dp(2), 0, dp(12))
         })
-        val serverRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-        address = EditText(this).apply {
-            hint = "https://alamat-server-pratama-antri"
-            setSingleLine(true)
-            textSize = 14f
-            setTextColor(Color.WHITE)
-            setHintTextColor(Color.rgb(191, 219, 254))
-            setPadding(0, 0, dp(8), 0)
+        val settingsButton = Button(this).apply {
+            text = "PENGATURAN API"
+            contentDescription = "Pengaturan URL API"
+            setOnClickListener { showSettings() }
         }
-        serverRow.addView(address, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-        serverRow.addView(Button(this).apply {
-            text = "BUKA"
-            setOnClickListener { saveAndLoad() }
-        })
-        header.addView(serverRow)
+        header.addView(settingsButton, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         root.addView(header)
 
         val content = LinearLayout(this).apply {
@@ -131,7 +122,7 @@ class MainActivity : Activity() {
         controls.addView(printerButton, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         controls.addView(Button(this).apply {
             text = "MUAT ULANG"
-            setOnClickListener { saveAndLoad() }
+            setOnClickListener { loadLocations() }
         }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         root.addView(controls)
 
@@ -148,25 +139,56 @@ class MainActivity : Activity() {
         root.requestApplyInsets()
     }
 
-    private fun saveAndLoad() {
-        val base = address.text.toString().trim().trimEnd('/')
-        if (!base.startsWith("http://") && !base.startsWith("https://")) {
-            showMessage("Alamat server harus diawali http:// atau https://", error = true)
-            return
+    private fun showSettings() {
+        val input = EditText(this).apply {
+            hint = "https://alamat-server-pratama-antri"
+            setSingleLine(true)
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
+            setText(prefs.getString("server_url", "") ?: "")
+            setSelection(text.length)
         }
-        prefs.edit().putString("server_url", base).apply()
-        loadLocations(base)
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(22), dp(8), dp(22), 0)
+            addView(TextView(this@MainActivity).apply {
+                text = "Masukkan URL dasar API Pratama Antri. Contoh: https://antrian.example.id"
+                textSize = 14f
+                setTextColor(Color.rgb(71, 85, 105))
+                setPadding(0, 0, 0, dp(8))
+            })
+            addView(input)
+        }
+        val dialog = AlertDialog.Builder(this)
+            .setTitle("Pengaturan API")
+            .setView(content)
+            .setNegativeButton("BATAL", null)
+            .setPositiveButton("SIMPAN", null)
+            .create()
+        dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val base = input.text.toString().trim().trimEnd('/')
+                if (!base.startsWith("http://") && !base.startsWith("https://")) {
+                    input.error = "URL harus diawali http:// atau https://"
+                    return@setOnClickListener
+                }
+                prefs.edit().putString("server_url", base).apply()
+                dialog.dismiss()
+                loadLocations(base)
+            }
+        }
+        dialog.show()
     }
 
     private fun loadLocations(base: String = prefs.getString("server_url", "") ?: "") {
-        if (base.isBlank()) {
-            showMessage("Masukkan alamat server untuk memuat lokasi.")
+        val normalizedBase = base.trim().trimEnd('/')
+        if (!normalizedBase.startsWith("http://") && !normalizedBase.startsWith("https://")) {
+            showMessage("Atur URL API melalui menu Pengaturan.", error = true)
             return
         }
         showMessage("Memuat daftar lokasi…")
         io.execute {
             try {
-                val response = requestJson("$base/api/public/locations", "GET")
+                val response = requestJson("$normalizedBase/api/public/locations", "GET")
                 val data = response.getJSONArray("data")
                 runOnUiThread {
                     locations = data
